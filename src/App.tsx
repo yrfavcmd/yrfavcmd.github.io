@@ -124,7 +124,8 @@ export default function App() {
           </div>
         </div>
         <p className="footer_note mono">
-          © {new Date().getFullYear()} {profile.monogram} (Yrfavcmd) · Designed and built by me, with a little help from the stars and machine
+          © {new Date().getFullYear()} {profile.monogram} (Yrfavcmd) · Designed and built by me, with a little help from the stars and
+          machines.
         </p>
       </footer>
 

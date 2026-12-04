@@ -10,8 +10,8 @@ backend:
 media_folder: public/uploads
 public_folder: /uploads
 
-site_url: https://yrfavcmd.github.io
-display_url: https://yrfavcmd.github.io
+site_url: https://yrfavcmd.github.io/
+display_url: https://yrfavcmd.github.io/
 
 collections:
   - name: posts
