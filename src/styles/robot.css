@@ -1,0 +1,154 @@
+/* Orbi, the guide robot. */
+
+/* Orbi */
+
+.robot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  animation: fade_up 0.8s var(--ease);
+}
+.robot_bubble {
+  position: relative;
+  width: min(300px, calc(100vw - 40px));
+  padding: 1rem 1.1rem;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--nav_bg);
+  border: 1px solid var(--line_2);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--shadow);
+  animation: pop 0.45s var(--ease);
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+}
+.robot_name {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+.robot_bubble p {
+  margin: 0.35rem 0 0.8rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  min-height: 2.8em;
+}
+.robot_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.robot_actions .chip {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.7rem;
+}
+.robot_bot {
+  position: relative;
+  width: 74px;
+  height: 92px;
+  animation: hover 4s ease-in-out infinite;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.35));
+}
+.robot_bot svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bot_shell {
+  stroke: var(--line_2);
+  stroke-width: 1;
+}
+.bot_visor {
+  fill: var(--bot_visor);
+}
+.bot_eye {
+  fill: var(--bot_eye);
+  filter: drop-shadow(0 0 5px var(--bot_eye));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink_eye 5s infinite;
+}
+@keyframes blink_eye {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+.bot_smile {
+  fill: none;
+  stroke: var(--bot_eye);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.bot_line {
+  stroke: var(--bot_body);
+  stroke-width: 3;
+}
+.bot_beacon {
+  fill: var(--accent_2);
+  animation: beacon 1.6s infinite;
+}
+@keyframes beacon {
+  50% { opacity: 0.3; }
+}
+.bot_arm {
+  fill: var(--bot_body);
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+.bot_core {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+.bot_thrust {
+  fill: var(--accent);
+  opacity: 0.35;
+  filter: blur(3px);
+  animation: thrust 1.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes thrust {
+  50% { transform: scaleX(0.6); opacity: 0.15; }
+}
+.robot_wave .bot_arm_r {
+  animation: wave 0.4s ease-in-out 3;
+}
+@keyframes wave {
+  50% { transform: rotate(-40deg); }
+}
+.robot_ping {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent_2);
+  border: 2px solid var(--bg);
+}
+
+/* Little hop when Orbi takes you somewhere */
+.robot_hop .robot_bot {
+  animation: hop 0.7s var(--ease);
+}
+@keyframes hop {
+  30% { transform: translateY(-22px) rotate(-8deg); }
+  60% { transform: translateY(-6px) rotate(4deg); }
+}
+
+/* Ask Orbi: questions stack as a list */
+.robot_faq {
+  flex-direction: column;
+  align-items: stretch;
+}
+.robot_faq .chip {
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 12px;
+}

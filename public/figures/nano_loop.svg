@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6ee7ff"/></marker>
+    <radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#b69cff" stop-opacity=".45"/><stop offset="1" stop-color="#b69cff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="720" height="360" fill="#0a0a10"/>
+  <circle cx="360" cy="180" r="150" fill="url(#g)"/>
+  <circle cx="360" cy="180" r="118" fill="none" stroke="#2b2b3a" stroke-width="2" stroke-dasharray="4 8"/>
+  <path d="M300 78 A118 118 0 0 1 462 120" fill="none" stroke="#6ee7ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M470 236 A118 118 0 0 1 420 282" fill="none" stroke="#6ee7ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M300 282 A118 118 0 0 1 250 236" fill="none" stroke="#6ee7ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M244 128 A118 118 0 0 1 268 96" fill="none" stroke="#6ee7ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <g fill="#f3f3f7" font-size="17" font-weight="700" text-anchor="middle">
+    <rect x="300" y="40" width="120" height="44" rx="22" fill="#15151f" stroke="#6ee7ff"/><text x="360" y="68">ACT</text>
+    <rect x="452" y="158" width="130" height="44" rx="22" fill="#15151f" stroke="#ffb86b"/><text x="517" y="186">SENSE</text>
+    <rect x="300" y="276" width="120" height="44" rx="22" fill="#15151f" stroke="#b69cff"/><text x="360" y="304">COMPARE</text>
+    <rect x="138" y="158" width="130" height="44" rx="22" fill="#15151f" stroke="#35e08a"/><text x="203" y="186">UPDATE</text>
+  </g>
+  <text x="360" y="176" text-anchor="middle" fill="#f3f3f7" font-size="22" font-weight="700">NANO</text>
+  <text x="360" y="200" text-anchor="middle" fill="#9b9bab" font-size="13">self model</text>
+</svg>

@@ -1,0 +1,137 @@
+# Private admin for C.M.D's website.
+# Sign in at yoursite/admin with a GitHub personal access token (see README).
+# Every save becomes a commit, and the site rebuilds itself in about a minute.
+
+backend:
+  name: github
+  repo: yrfavcmd/yrfavcmd.github.io # change if your repository has another name
+  branch: main
+
+media_folder: public/uploads
+public_folder: /uploads
+
+site_url: https://yrfavcmd.github.io
+display_url: https://yrfavcmd.github.io
+
+collections:
+  - name: posts
+    label: Writing and Research
+    label_singular: Post
+    description: Blog posts, notes and research logs.
+    folder: src/content/posts
+    create: true
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    summary: "{{title}} ({{type}}, {{date}})"
+    sortable_fields: [date, title, type]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Link name
+        name: slug
+        widget: string
+        hint: Letters and numbers only, no spaces. It becomes the address, for example nanolog02.
+        pattern: ["^[a-z0-9]+$", "Use lowercase letters and numbers only"]
+      - { label: Type, name: type, widget: select, options: [Research, Blog, Notes], default: Research }
+      - { label: Date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
+      - { label: Short summary, name: summary, widget: text, hint: One or two sentences for the post card and link previews. }
+      - { label: Tags, name: tags, widget: list, default: [] }
+      - { label: Hide from the site (draft), name: draft, widget: boolean, default: false }
+      - { label: Abstract, name: abstract, widget: text, required: false, hint: For research. Shown in a box at the top. }
+      - { label: Authors, name: authors, widget: list, required: false }
+      - { label: Series, name: series, widget: string, required: false, hint: "For example: Nano Logs" }
+      - { label: Part number in the series, name: seriesOrder, widget: number, value_type: int, required: false }
+      - { label: Project id, name: project, widget: string, required: false, hint: "Links the post to a project page, for example: nano" }
+      - { label: DOI, name: doi, widget: string, required: false, hint: "From Zenodo, for example 10.5281/zenodo.1234567" }
+      - { label: Medium link, name: mediumUrl, widget: string, required: false }
+      - { label: References, name: references, widget: list, required: false, hint: One reference per item. They are numbered automatically. }
+      - { label: Article, name: body, widget: markdown }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: Cards in the Work section, each with its own case study page.
+    folder: src/content/projects
+    create: true
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    summary: "{{order}}. {{title}} ({{status}})"
+    sortable_fields: [order, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Project id
+        name: id
+        widget: string
+        hint: Letters and numbers only. It becomes the address, for example /work/nano.
+        pattern: ["^[a-z0-9]+$", "Use lowercase letters and numbers only"]
+      - { label: Kicker, name: kicker, widget: string, hint: "Small label above the title, for example: Robotics research" }
+      - { label: Status, name: status, widget: select, options: [In progress, Built, Designed, Live, Coming soon] }
+      - { label: Categories, name: categories, widget: select, multiple: true, options: [Robotics, Research, Software, Design] }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Tags, name: tags, widget: list, default: [] }
+      - { label: Order on the page, name: order, widget: number, value_type: int, default: 10 }
+      - { label: Cover image, name: cover, widget: image, required: false }
+      - { label: Placeholder art (used when there is no cover), name: art, widget: select, options: [nano, bloom, ome, cyborg, next], default: next }
+      - { label: Year, name: year, widget: string, required: false }
+      - { label: Tools, name: tools, widget: list, required: false, default: [] }
+      - label: Links
+        name: links
+        widget: list
+        required: false
+        fields:
+          - { label: Button text, name: label, widget: string }
+          - { label: Address, name: href, widget: string }
+      - { label: Gallery, name: gallery, widget: list, required: false, field: { label: Image, name: image, widget: image } }
+      - { label: 3D model (.glb file), name: model, widget: file, required: false, hint: Export a .glb from Fusion 360, SolidWorks or Blender. }
+      - label: Roadmap
+        name: roadmap
+        widget: list
+        required: false
+        fields:
+          - { label: Step, name: phase, widget: string }
+          - { label: Status, name: status, widget: select, options: [Done, In progress, Planned] }
+      - { label: Case study, name: body, widget: markdown }
+
+  - name: site
+    label: Site settings
+    files:
+      - name: settings
+        label: Photo, CV and settings
+        file: src/content/settings.json
+        fields:
+          - { label: Profile photo, name: photo, widget: image, required: false }
+          - { label: CV (PDF), name: cv, widget: file, required: false }
+          - { label: Status line under the hero, name: status, widget: string }
+          - { label: Website address, name: siteUrl, widget: string }
+          - { label: GoatCounter code (visitor counts), name: goatcounter, widget: string, required: false }
+          - label: Comments (giscus)
+            name: comments
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Repository, name: repo, widget: string, required: false }
+              - { label: Repository id, name: repoId, widget: string, required: false }
+              - { label: Category, name: category, widget: string, required: false }
+              - { label: Category id, name: categoryId, widget: string, required: false }
+      - name: journey
+        label: Journey timeline
+        file: src/content/journey.json
+        fields:
+          - label: Milestones (newest first)
+            name: items
+            widget: list
+            fields:
+              - { label: When, name: when, widget: string, hint: "For example: 2026, Now or Ongoing" }
+              - { label: Title, name: title, widget: string }
+              - { label: Details, name: text, widget: text, required: false }
+      - name: orbi
+        label: Orbi's answers
+        file: src/content/orbi.json
+        fields:
+          - label: Questions visitors can ask Orbi
+            name: faqs
+            widget: list
+            fields:
+              - { label: Question, name: question, widget: string }
+              - { label: Answer, name: answer, widget: text }

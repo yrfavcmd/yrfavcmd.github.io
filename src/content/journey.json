@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "when": "Now",
+      "title": "Researching Nano",
+      "text": "Exploring introspective perception and self modeling in robotics, through testing and careful data handling."
+    },
+    {
+      "when": "2026",
+      "title": "Launched this website",
+      "text": "A home for my projects, research logs and writing."
+    },
+    {
+      "when": "Ongoing",
+      "title": "Studying Computer Science at Miva Open University",
+      "text": "Building the foundations, while teaching myself engineering on the side."
+    }
+  ]
+}

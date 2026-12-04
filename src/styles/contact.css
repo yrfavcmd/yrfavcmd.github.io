@@ -1,0 +1,250 @@
+/* Connect section, reading corner and footer. */
+
+/* Connect and footer */
+
+.footer {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin: 4rem auto 0;
+  padding: 2.5rem 24px calc(2rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+.footer_inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.footer_brand {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.footer_brand p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.footer_brand .mono {
+  color: var(--accent);
+}
+.footer_note {
+  color: var(--faint);
+  margin: 2rem 0 0;
+}
+
+/* Reading corner */
+
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+.reading_scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4.5rem 1.5rem 1.4rem;
+  min-height: 420px;
+  background: var(--glass_bg);
+}
+.reader {
+  width: min(300px, 100%);
+  height: auto;
+  overflow: visible;
+}
+.reading_progress {
+  color: var(--muted);
+  margin: 0.6rem 0 0;
+}
+.reader_bubble {
+  position: absolute;
+  top: 1.4rem;
+  left: 50%;
+  padding: 0.7rem 1.1rem;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--text);
+  color: var(--bg);
+  font: 600 0.95rem var(--f_display);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-30%, 10px) scale(0.9);
+  transition: opacity 0.4s 0.5s, transform 0.6s var(--ease) 0.5s;
+  pointer-events: none;
+}
+.reader_bubble.is_on {
+  opacity: 1;
+  transform: translate(-30%, 0) scale(1);
+}
+
+/* the girl */
+.r_shadow { fill: color-mix(in srgb, var(--text) 10%, transparent); }
+.r_cushion { fill: #7a5cc9; }
+.r_cushion_top { fill: #9a80e6; }
+.r_hair { fill: #3b2418; }
+.r_skin { fill: #f8dcc8; }
+.r_neck { fill: #efc9b0; }
+.r_legs { fill: #2f3f6e; }
+.r_top { fill: #ff9f6b; }
+.r_collar { fill: none; stroke: #e57e48; stroke-width: 2; stroke-linecap: round; }
+.r_blush { fill: #f6a8a0; opacity: 0.55; }
+.r_eyes_down path { fill: none; stroke: #2a1a12; stroke-width: 2.2; stroke-linecap: round; }
+.r_eyes_up ellipse { fill: #2a1a12; }
+.r_glint { fill: #fff; }
+.r_mouth { fill: none; stroke: #c25d52; stroke-width: 2.2; stroke-linecap: round; }
+.r_cover { fill: #1f6f8b; }
+.r_page { fill: #fffaf0; stroke: #e6dcc8; stroke-width: 1; }
+.r_lines { stroke: #c9bda6; stroke-width: 1.4; stroke-linecap: round; }
+.r_arm { fill: none; stroke: #ff9f6b; stroke-width: 13; stroke-linecap: round; }
+.r_spark { fill: var(--accent_2); animation: beacon 2.4s ease-in-out infinite; }
+.r_spark.s2 { animation-delay: 0.8s; fill: var(--accent); }
+.r_spark.s3 { animation-delay: 1.6s; }
+
+.r_head {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+  transform: rotate(4deg) translateY(4px);
+  transition: transform 0.8s var(--ease);
+  animation: r_nod 5s ease-in-out infinite;
+}
+@keyframes r_nod {
+  0%, 100% { transform: rotate(4deg) translateY(4px); }
+  50% { transform: rotate(6deg) translateY(5px); }
+}
+.r_flip {
+  transform-box: view-box;
+  transform-origin: 120px 176px;
+  animation: r_flip 6s ease-in-out infinite;
+}
+@keyframes r_flip {
+  0%, 70% { transform: scaleX(1); opacity: 1; }
+  85% { transform: scaleX(-1); opacity: 1; }
+  86%, 100% { transform: scaleX(-1); opacity: 0; }
+}
+.r_eyes_up, .r_mouth_smile, .r_arm_wave { opacity: 0; transition: opacity 0.3s 0.4s; }
+.r_eyes_down, .r_mouth_calm, .r_arm_read { transition: opacity 0.3s 0.3s; }
+.r_arm_wave {
+  transform-box: view-box;
+  transform-origin: 142px 136px;
+}
+.reader_done .r_head { animation: none; transform: rotate(-3deg) translateY(-2px); }
+.reader_done .r_eyes_down, .reader_done .r_mouth_calm, .reader_done .r_arm_read { opacity: 0; }
+.reader_done .r_eyes_up, .reader_done .r_mouth_smile, .reader_done .r_arm_wave { opacity: 1; }
+.reader_done .r_arm_wave { animation: r_wave 0.9s ease-in-out 0.7s 4; }
+.reader_done .r_flip { animation: none; opacity: 0; }
+@keyframes r_wave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(16deg); }
+}
+
+/* scrolls */
+.reading_shelf {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0;
+}
+.reading_shelf .eyebrow {
+  margin-bottom: 0.4rem;
+}
+.reading_title {
+  font: 700 1.8rem var(--f_display);
+  letter-spacing: -0.03em;
+  margin: 0 0 1.2rem;
+}
+.scrolls {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.scroll {
+  border-radius: 14px;
+  background: #f7eedc;
+  color: #3a2a1a;
+  box-shadow: 0 6px 18px rgba(60, 40, 10, 0.12);
+  overflow: hidden;
+  transition: box-shadow 0.4s, transform 0.4s var(--ease);
+}
+[data-theme="dark"] .scroll {
+  background: #efe3c9;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+}
+.scroll:hover {
+  transform: translateX(4px);
+}
+.scroll_head {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 1.1rem 0.95rem 1.5rem;
+  text-align: left;
+  font: 700 1.05rem var(--f_serif);
+  color: inherit;
+}
+.scroll_rod {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: linear-gradient(90deg, #6b4423, #a8743f, #6b4423);
+}
+.scroll_icon {
+  color: #a8743f;
+  flex: none;
+}
+.scroll_name {
+  flex: 1;
+}
+.scroll_tick {
+  color: #2e9b63;
+}
+.scroll_body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease);
+}
+.scroll_body > div {
+  overflow: hidden;
+  padding: 0 1.4rem 0 1.5rem;
+}
+.scroll.is_open .scroll_body {
+  grid-template-rows: 1fr;
+}
+.scroll_body p {
+  margin: 0;
+  padding-top: 0.2rem;
+  font: italic 1.1rem / 1.7 var(--f_serif);
+  border-top: 1px dashed rgba(58, 42, 26, 0.25);
+  padding-top: 0.9rem;
+}
+.scroll_sign {
+  display: block;
+  text-align: right;
+  font: 600 0.75rem var(--f_mono);
+  color: #8a6a45;
+  padding: 0.5rem 0 1rem;
+}
+.reading_done_btn {
+  align-self: flex-start;
+  margin-top: 1rem;
+}
+@media (max-width: 860px) {
+  .reading {
+    grid-template-columns: 1fr;
+  }
+  .reading_scene {
+    min-height: 0;
+    padding-top: 4rem;
+  }
+}

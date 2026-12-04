@@ -1,0 +1,24 @@
+{
+  "faqs": [
+    {
+      "question": "Who is C.M.D?",
+      "answer": "C.M.D is Chidinma Miracle Deborah, a Computer Science student at Miva Open University who also studies engineering on her own. She builds across software, embedded systems and robotics."
+    },
+    {
+      "question": "What is Nano?",
+      "answer": "Nano is her robotics research. It explores introspective perception: helping a robot learn about its own body and judge how far it can trust its own sight."
+    },
+    {
+      "question": "What does Improve to Impact mean?",
+      "answer": "It is her motto. The best way to make an impact is to keep improving yourself, because every improvement widens what you can give back."
+    },
+    {
+      "question": "How can I reach her?",
+      "answer": "Email works best: favcmdmail@gmail.com. On every social platform she is @yrfavcmd."
+    },
+    {
+      "question": "Is there a secret here?",
+      "answer": "Maybe! Visit the Interests section and look for the telescope. Or press S anywhere to go stargazing."
+    }
+  ]
+}

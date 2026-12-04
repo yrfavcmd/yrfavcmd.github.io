@@ -1,0 +1,197 @@
+/* Project case study pages at /work/:id */
+
+.case {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-bottom: 60px;
+}
+.case_head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.4rem;
+}
+.case_head .eyebrow {
+  margin: 0;
+}
+.case_head h1 {
+  font: 700 clamp(2.6rem, 7vw, 4.6rem) / 1 var(--f_display);
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.case_summary {
+  font-size: 1.2rem;
+  color: var(--muted);
+  max-width: 680px;
+  margin: 0;
+}
+.case_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.case_meta .mono {
+  color: var(--muted);
+}
+.case_head .project_links {
+  margin: 0.4rem 0 0;
+}
+.case_cover {
+  margin-bottom: 3rem;
+}
+.project_art_large {
+  height: clamp(240px, 42vw, 420px);
+  border-bottom: 0;
+}
+.project_art_large .art_icon {
+  font-size: 5rem;
+}
+.case_body {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.case_block {
+  margin-top: 3.5rem;
+}
+.case_block > h2 {
+  font: 700 1.9rem / 1.2 var(--f_display);
+  letter-spacing: -0.025em;
+  margin: 0 0 1.2rem;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--line);
+}
+.case_hint {
+  color: var(--muted);
+  margin: -0.6rem 0 1rem;
+}
+
+/* Roadmap */
+.roadmap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.roadmap::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: var(--line_2);
+}
+.roadmap_step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0;
+}
+.roadmap_dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--line_2);
+  color: var(--faint);
+  flex: none;
+}
+.step_done .roadmap_dot {
+  background: #35e08a;
+  border-color: #35e08a;
+  color: #04140c;
+}
+.step_inprogress .roadmap_dot {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.step_inprogress .roadmap_dot svg {
+  animation: spin 3s linear infinite;
+}
+.roadmap_phase {
+  flex: 1;
+  font-weight: 500;
+}
+.roadmap_status {
+  color: var(--muted);
+}
+
+/* 3D model and gallery */
+.model_box {
+  height: 420px;
+}
+.model_box model-viewer {
+  width: 100%;
+  height: 100%;
+  --poster-color: transparent;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.8rem;
+}
+.gallery_item {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r_sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.gallery_item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.gallery_item:hover img {
+  transform: scale(1.04);
+}
+.case_posts {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Next project */
+.case_next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 4rem auto 0;
+  max-width: 720px;
+  padding: 1.6rem 1.8rem;
+  transition: border-color 0.3s;
+}
+.case_next:hover {
+  border-color: var(--accent);
+}
+.case_next .mono {
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.case_next_title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 700 1.8rem var(--f_display);
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 760px) {
+  .case {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .case_posts {
+    grid-template-columns: 1fr;
+  }
+  .model_box {
+    height: 320px;
+  }
+}

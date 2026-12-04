@@ -1,0 +1,22 @@
+{
+  // Tidy code every time you save
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.tabSize": 2,
+
+  // Use the project's own TypeScript version
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.preferences.importModuleSpecifier": "relative",
+
+  // Posts and projects are written in Markdown: wrap long lines, do not reformat
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.formatOnSave": false
+  },
+
+  // Hide build output from the file list and search
+  "files.exclude": { "dist": true },
+  "search.exclude": { "dist": true, "node_modules": true },
+
+  "css.lint.unknownAtRules": "ignore"
+}

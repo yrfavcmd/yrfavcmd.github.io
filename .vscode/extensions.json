@@ -1,0 +1,9 @@
+{
+  // VS Code suggests these when you open the folder. Click "Install All".
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "yzhang.markdown-all-in-one",
+    "redhat.vscode-yaml",
+    "dsznajder.es7-react-js-snippets"
+  ]
+}

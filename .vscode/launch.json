@@ -1,0 +1,14 @@
+{
+  // Press F5 to start the website and open it in Chrome, with breakpoints working in VS Code.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Open website in Chrome",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start website"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+/* Starfield, nebulae and floating planets behind every page. */
+
+.cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cosmos canvas {
+  position: absolute;
+  inset: 0;
+}
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.25;
+}
+.nebula_a {
+  width: 60vmax;
+  height: 60vmax;
+  top: -25vmax;
+  left: -20vmax;
+  background: radial-gradient(circle, rgba(110, 231, 255, 0.16), transparent 65%);
+}
+.nebula_b {
+  width: 55vmax;
+  height: 55vmax;
+  bottom: -25vmax;
+  right: -15vmax;
+  background: radial-gradient(circle, rgba(182, 156, 255, 0.16), transparent 65%);
+}
+[data-theme="light"] .nebula {
+  opacity: 0.35;
+}
+.planets {
+  position: absolute;
+  inset: 0;
+  --px: 0;
+  --py: 0;
+  --sy: 0;
+  opacity: var(--planet_op);
+  transition: opacity 0.6s;
+}
+.planet_wrap {
+  position: absolute;
+  transform: translate3d(calc(var(--px) * var(--dx) * 1px), calc(var(--py) * var(--dx) * 1px + var(--sy) * var(--ds) * -1px), 0);
+  will-change: transform;
+}
+.planet {
+  position: relative;
+  border-radius: 50%;
+  animation: hover 9s ease-in-out infinite;
+}
+@keyframes hover {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(4deg); }
+}
+.w1 { top: 9%; right: -70px; --dx: 40; --ds: 0.12; }
+.w2 { top: 62%; left: -50px; --dx: 26; --ds: 0.2; }
+.w3 { top: 140%; right: 6%; --dx: 55; --ds: 0.32; }
+.w4 { top: 88%; left: 46%; --dx: 70; --ds: 0.06; }
+.w5 { top: 210%; left: -40px; --dx: 35; --ds: 0.42; }
+.p_sun {
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle at 32% 30%, #ffe2b8 0%, #ffab5c 30%, #d9601a 62%, #4a1a06 100%);
+  box-shadow: inset -34px -30px 70px rgba(0, 0, 0, 0.5), 0 0 100px rgba(255, 150, 70, 0.25);
+}
+.p_ice {
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(circle at 30% 28%, #e9fdff 0%, #7fe3ff 35%, #1f7fb3 70%, #0a2238 100%);
+  box-shadow: inset -20px -18px 40px rgba(0, 0, 0, 0.45), 0 0 70px rgba(110, 231, 255, 0.25);
+  animation-duration: 11s;
+  animation-delay: -3s;
+}
+.p_violet {
+  width: 170px;
+  height: 170px;
+  background: radial-gradient(circle at 35% 30%, #efe6ff 0%, #b69cff 35%, #5b3cc4 68%, #1b1040 100%);
+  box-shadow: inset -26px -24px 56px rgba(0, 0, 0, 0.5), 0 0 90px rgba(182, 156, 255, 0.25);
+  animation-duration: 13s;
+}
+.p_moon {
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #9aa0b5 60%, #3a3e4d);
+  animation-duration: 7s;
+  opacity: 0.85;
+}
+.p_terra {
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle at 30% 30%, #d7ffe9, #4fd39a 38%, #1c6b5d 70%, #082420 100%);
+  box-shadow: inset -14px -14px 30px rgba(0, 0, 0, 0.45), 0 0 60px rgba(79, 211, 154, 0.2);
+  animation-duration: 10s;
+}
+.ring {
+  position: absolute;
+  left: -38%;
+  right: -38%;
+  top: 41%;
+  height: 18%;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 214, 170, 0.55);
+  border-top-color: transparent;
+  transform: rotate(-16deg);
+  box-shadow: 0 0 20px rgba(255, 180, 110, 0.2);
+}
+.ring_thin {
+  border-width: 2px;
+  border-color: rgba(220, 205, 255, 0.55);
+  border-top-color: transparent;
+  transform: rotate(20deg);
+}
+
+/* Stargazing mode: planets drift away so the constellations can be seen */
+.stargazing .planets {
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+.stargazing .nebula {
+  opacity: 0.12;
+}
+.stargaze_exit {
+  position: fixed;
+  left: 50%;
+  top: 92px;
+  transform: translateX(-50%);
+  z-index: 45;
+  background: var(--nav_bg);
+  backdrop-filter: blur(12px);
+  border-color: var(--line_2);
+  animation: fade_up 0.5s var(--ease);
+}
