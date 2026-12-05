@@ -20,7 +20,7 @@ import { countPage, startAnalytics } from "./lib/analytics";
 import { setStargazing, toggleStargazing, useStargazing } from "./lib/stargazing";
 import { profile } from "./data/site";
 
-const SITE_TITLE = `${profile.monogram} | ${profile.title}`;
+const SITE_TITLE = profile.monogram;
 
 /** Browser tab title for each page. */
 function titleFor(route: Route) {
